@@ -55,6 +55,10 @@ const SkillsSection = () => {
              techName: "GIT/ Docker/ AWS",
             imageUrl: "/git-icon.jpg"
         },
+        {
+            techName: "System designing",
+            imageUrl: "/system-design.png"
+        }
     ]
 
   return (

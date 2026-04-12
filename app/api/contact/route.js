@@ -6,6 +6,15 @@ export const POST = async(req)=> {
     const resend = new Resend(process.env.RESEND_API_KEY)
 
     try{
+
+        if(!userName || !email) {
+            return NextResponse.json({
+                success: false,
+                message: "Please provide all the necessary fields to continue"
+            })
+        }
+
+
         const data = await resend.emails.send({
             from: "Portfolio contact <onboarding@resend.dev>",
             to: process.env.MY_EMAIL,
@@ -30,7 +39,7 @@ export const POST = async(req)=> {
 
         return NextResponse.json({
             success: true,
-            message: "Email sent successfully...",
+            message: "Thanks for reaching out! I’ve received your message and will get back to you very soon",
             data
         },{status:200})
     }

@@ -34,7 +34,7 @@ const ContactMe = () => {
         
         
      if(!formData.userName || !formData.email || !formData.message){
-       return 
+       toast.error("Please! fill out all the required fields to send me a message")
      }
      try {
         const data = await fetch("/api/contact", {
@@ -45,9 +45,12 @@ const ContactMe = () => {
             body: JSON.stringify(formData)
         })
         const result = await data.json()
-        setIsSubmitting(false)
-        setFormData({userName: "", email: "", message: ""})
-        toast.success("Thanks for reaching out! I’ve received your message and will get back to you very soon 😊")
+
+       if (result?.success) {
+         setIsSubmitting(false)
+         setFormData({userName: "", email: "", message: ""})
+         toast.success(result?.message)
+       }
      }
      catch(error) {
         console.log(error);
@@ -117,7 +120,7 @@ const ContactMe = () => {
                     </div>
 
                     <div className='pt-5'>
-                        <button onClick={handleSubmit} className='w-full bg-[#007BFF] text-white rounded-xl py-3 cursor-pointer hover:scale-105 transition-all duration-300'>{isSubmitting ?"Submitting...Please Wait" : "Send me a message"}</button>
+                        <button onClick={handleSubmit} className='w-full bg-[#007BFF] text-white rounded-xl py-3 cursor-pointer hover:scale-102 transition-all duration-300'>{isSubmitting ?"Submitting...Please Wait" : "Send me a message"}</button>
                     </div>
                 </form>
            </div>
