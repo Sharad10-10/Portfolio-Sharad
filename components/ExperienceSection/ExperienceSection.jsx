@@ -5,8 +5,14 @@ const ExperienceSection = () => {
    
     const experiences = [
   {
+    role: "IT Support Analyst",
+    company: "Teleperformance Canada, Calgary, Alberta",
+    period: "March 2026 - Present",
+    description: `Provided first level technical support for Apple devices(majority) including iPhone, iPad, Mac and Apple Watch. Troubleshooted, diagnosed and documented resolutions provided. Managed support tickets and worked with Active directory for user account and management.`
+  },
+  {
     role: "Fullstack Developer Intern",
-    company: "Edureka",
+    company: "Edureka, USA (remote)",
     period: "2024 — 2025",
     description: "Worked on full-stack web development projects using React and Node.js, gaining hands-on experience with APIs, databases, and version control.",
   },
