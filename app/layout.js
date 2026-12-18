@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import { Outfit } from "next/font/google";
+import PersonSchema from "./components/PersonSchema/PersonSchema.js";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={outfit.className}>
+      <PersonSchema />
         {children}
       </body>
     </html>
