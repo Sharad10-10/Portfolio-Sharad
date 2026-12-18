@@ -1,7 +1,7 @@
 
 import "./globals.css";
 import { Outfit } from "next/font/google";
-import PersonSchema from "./components/PersonSchema/PersonSchema.js";
+import PersonSchema from "../components/PersonSchema/PersonSchema.js";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
