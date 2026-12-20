@@ -2,7 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { FaGithub, FaShareSquare } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import MenuBar from "../MenuBar/MenuBar";
 
 const myProjects = [
   {
@@ -77,13 +78,7 @@ const myProjects = [
     title: "Little Lemon Restaurant",
     description:
       "A React restaurant application featuring an interactive user interface, table reservations, and form validation using Formik and Yup.",
-    technologies: [
-      "React",
-      "JavaScript",
-      "Tailwind CSS",
-      "Formik",
-      "Yup",
-    ],
+    technologies: ["React", "JavaScript", "Tailwind CSS", "Formik", "Yup"],
     imageUrl: "/project-littleLemon.png",
     projectLink: "https://little-lemon-kappa-ochre.vercel.app/",
     gitHubLink: "https://github.com/Sharad10-10/little-lemon",
@@ -104,97 +99,94 @@ const ProjectSection = () => {
     <section
       id="projectSection"
       aria-labelledby="projects-heading"
-      className="flex flex-col gap-12 items-center justify-center pt-12 px-2"
+      className="py-20"
     >
-      <div>
-        <div className="text-center flex flex-col gap-2">
-          <h2 id="projects-heading" className="text-4xl">
-            Featured Projects
-          </h2>
-          <p className="text-[#707786]">
-            Explore my full-stack applications, web development projects,
-            and technical implementations.
-          </p>
-        </div>
+      <div className="mb-12 text-center">
+        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          Portfolio
+        </span>
+        <h2
+          id="projects-heading"
+          className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
+        >
+          Featured Projects
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+          Explore my full-stack applications, web development projects, and
+          technical implementations.
+        </p>
       </div>
 
-      <div className="flex gap-12 flex-wrap justify-center items-center">
+      <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
         {myProjects.map((project) => (
           <article
             key={project.title}
-            className="max-w-120 w-full bg-white rounded-xl overflow-hidden hover:scale-102 transition-all duration-500 hover:shadow-2xl"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-[0_8px_30px_rgba(31,38,135,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(31,38,135,0.14)] dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
           >
-            <div className="flex items-center bg-[#F2F7FF] px-4 py-2 border-b border-gray-700/10">
-              <div className="flex gap-2">
-                <div className="h-3 w-3 bg-[#F04242] rounded-full"></div>
-                <div className="h-3 w-3 bg-[#FBBD23] rounded-full"></div>
-                <div className="h-3 w-3 bg-[#26D968] rounded-full"></div>
-              </div>
+            <MenuBar menubarTitle={`${project.title}.app`} />
 
-              <div className="text-center text-[#707786] flex-1">
-                <p>{project.title}.app</p>
-              </div>
+            <div className="relative aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+              <Image
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                src={project.imageUrl}
+                width={800}
+                height={450}
+                alt={`${project.title} - developed by Sharad Ghimire`}
+              />
+              {project.projectLink && (
+                <span className="absolute top-2.5 right-2.5 rounded-full border border-white/40 bg-black/55 px-2.5 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-md">
+                  ● Live
+                </span>
+              )}
             </div>
 
-            <div>
-              <div className="w-full overflow-hidden">
-                <Image
-                  className="w-full h-40 object-cover"
-                  src={project.imageUrl}
-                  width={800}
-                  height={200}
-                  alt={`${project.title} - developed by Sharad Ghimire`}
-                />
-              </div>
-
-              <div className="p-4 pb-8 flex flex-col gap-4">
-                <h3 className="text-xl font-medium">
+            <div className="flex flex-1 flex-col gap-4 p-5">
+              <div>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                   {project.title}
                 </h3>
-
-                <p className="text-[#707786] text-md">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {project.description}
                 </p>
+              </div>
 
-                <div className="flex gap-2 flex-wrap">
-                  {project.technologies.map((tech) => (
-                    <div key={tech}>
-                      <span className="bg-[#E9EAED] rounded-4xl px-3 font-medium">
-                        {tech}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-1.5">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-indigo-500/15 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-indigo-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
 
-                <div className="border border-black/10"></div>
+              <div className="mt-auto flex items-center gap-3 border-t border-black/5 pt-4 dark:border-white/10">
+                {project.gitHubLink && (
+                  <Link
+                    href={project.gitHubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} source code on GitHub`}
+                    className="inline-flex items-center gap-2 rounded-lg border border-black/10 bg-black/5 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+                  >
+                    <FaGithub />
+                    GitHub
+                  </Link>
+                )}
 
-                <div className="flex gap-8 text-lg text-[#53575F]">
-                  {project.gitHubLink && (
-                    <Link
-                      href={project.gitHubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} source code on GitHub`}
-                      className="flex items-center gap-1 cursor-pointer hover:scale-105 duration-300 transition-all"
-                    >
-                      <FaGithub />
-                      GitHub
-                    </Link>
-                  )}
-
-                  {project.projectLink && (
-                    <Link
-                      href={project.projectLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} live demo`}
-                      className="flex items-center gap-1 cursor-pointer hover:scale-105 duration-300 transition-all"
-                    >
-                      <FaShareSquare />
-                      Live Demo
-                    </Link>
-                  )}
-                </div>
+                {project.projectLink && (
+                  <Link
+                    href={project.projectLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} live demo`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 px-3.5 py-1.5 text-sm font-medium text-white shadow-sm shadow-indigo-500/20 transition hover:brightness-110"
+                  >
+                    <FaExternalLinkAlt className="text-xs" />
+                    Live Demo
+                  </Link>
+                )}
               </div>
             </div>
           </article>

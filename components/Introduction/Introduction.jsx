@@ -4,10 +4,45 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { MdEventNote } from "react-icons/md";
+import { FaDownload, FaGithub, FaLinkedin } from "react-icons/fa";
+import { MdEventNote, MdLocationOn } from "react-icons/md";
+import MenuBar from "../MenuBar/MenuBar";
+
+const roles = [
+  "IT Specialist & Full Stack Developer",
+  "React, Next.js & Node.js Engineer",
+  "Cloud, Docker & Automation Builder",
+];
 
 const Introduction = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayRole, setDisplayRole] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+    let timer;
+
+    if (!isDeleting && displayRole.length < currentRole.length) {
+      timer = setTimeout(() => {
+        setDisplayRole(currentRole.slice(0, displayRole.length + 1));
+      }, 55);
+    } else if (!isDeleting && displayRole.length === currentRole.length) {
+      timer = setTimeout(() => setIsDeleting(true), 2000);
+    } else if (isDeleting && displayRole.length > 0) {
+      timer = setTimeout(() => {
+        const nextText = currentRole.slice(0, displayRole.length - 1);
+        setDisplayRole(nextText);
+        if (nextText.length === 0) {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }, 30);
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayRole, isDeleting, roleIndex]);
+
   const handleScroll = (id) => {
     const element = document.getElementById(id);
     if (element) {
@@ -18,137 +53,117 @@ const Introduction = () => {
     }
   };
 
-  const text = "Hey, I am Sharad Ghimire";
-  const [displayText, setDisplayText] = useState("");
-
-  useEffect(() => {
-    let i = 0;
-    let timer;
-    let resetTimer;
-
-    const animateText = () => {
-      if (i <= text.length) {
-        setDisplayText(text.slice(0, i));
-        i++;
-        timer = setTimeout(animateText, 80);
-      } else {
-        resetTimer = setTimeout(() => {
-          i = 0;
-          setDisplayText("");
-          animateText();
-        }, 1500);
-      }
-    };
-
-    animateText();
-
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(resetTimer);
-    };
-  }, []);
-
   return (
-    <div
+    <section
       id="introduction"
-      className="min-h-screen flex items-center justify-center px-2"
+      className="flex min-h-screen items-center justify-center pt-16 pb-10"
     >
-      <div className="bg-[#F7FAFE] max-w-200 rounded-xl">
-        <div className="flex items-center p-2 px-6 border-b border-gray-700/10">
-          <div className="flex gap-2">
-            <div className="h-3 w-3 bg-[#F04242] rounded-full hover:scale-110 transition-all"></div>
-            <div className="h-3 w-3 bg-[#FBBD23] rounded-full hover:scale-110 transition-all"></div>
-            <div className="h-3 w-3 bg-[#26D968] rounded-full hover:scale-110 transition-all"></div>
+      <div className="w-full max-w-3xl overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-[0_20px_50px_rgba(31,38,135,0.1)] backdrop-blur-xl transition-all dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+        <MenuBar
+          menubarTitle="~/about-me"
+          rightSlot={
+            <span className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+              ● online
+            </span>
+          }
+        />
+
+        <div className="flex flex-col items-center p-6 text-center sm:p-10">
+          <div className="relative mb-5">
+            <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-tr from-indigo-500 via-violet-500 to-sky-500 opacity-70 blur-sm" />
+            <Image
+              src="/portfolio-image.jpg"
+              alt="Portrait of Sharad Ghimire, IT Specialist and Full Stack Developer"
+              height={148}
+              width={148}
+              priority
+              className="relative rounded-[1.85rem] border-2 border-white object-cover shadow-lg dark:border-slate-800"
+            />
           </div>
 
-          <div className="text-center text-[#6A7280] flex-1">
-            ~/about-me
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Hey, I&apos;m{" "}
+            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-sky-400">
+              Sharad Ghimire
+            </span>{" "}
+            👋
+          </h1>
+
+          <div className="mt-2 min-h-[28px] font-mono text-base font-medium text-indigo-600 dark:text-indigo-400 sm:text-lg">
+            <span>{displayRole}</span>
+            <span className="ml-0.5 inline-block h-5 w-0.5 animate-pulse bg-indigo-500 align-middle" />
           </div>
-        </div>
 
-        <div className="flex justify-center items-center text-center p-8">
-          <div className="flex flex-col justify-center items-center gap-4">
-            <div>
-              <Image
-                src="/portfolio-image.jpg"
-                alt="Portrait of Sharad Ghimire, IT Specialist and Full Stack Developer"
-                height={150}
-                width={150}
-                priority
-                className="rounded-4xl border-x-2 border-y-4 border-[#6A53E9]"
-              />
-            </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-slate-100/80 px-3 py-1 dark:border-white/10 dark:bg-slate-800/80">
+              <MdEventNote className="text-indigo-500" />
+              2+ years experience
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-slate-100/80 px-3 py-1 dark:border-white/10 dark:bg-slate-800/80">
+              <MdLocationOn className="text-rose-500" />
+              Calgary, AB
+            </span>
+          </div>
 
-            <div className="flex flex-col items-center justify-center gap-2">
-              <h1 className="text-3xl font-semibold">
-                <span className="sr-only">{text}</span>
-                <span aria-hidden="true" className="text-[#764FE7]">
-                  {displayText}
-                </span>
-                👋
-              </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            I&apos;m an IT Specialist and Full Stack Developer passionate about
+            building modern, scalable web applications. I work with React,
+            Next.js, Node.js, TypeScript, and PostgreSQL, while bringing
+            hands-on experience in hardware, software, troubleshooting, and
+            technical support.
+          </p>
 
-              <h2 className="text-xl text-[#707786]">
-                IT Specialist & Full Stack Developer
-              </h2>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleScroll("contactSection")}
+              className="cursor-pointer rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-indigo-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/35"
+            >
+              Get in Touch
+            </button>
 
-              <h3 className="text-[#707786] flex items-center gap-2">
-                <MdEventNote className="text-black" />
-                2+ years experience
-              </h3>
+            <button
+              type="button"
+              onClick={() => handleScroll("projectSection")}
+              className="cursor-pointer rounded-xl border border-black/10 bg-white/80 px-5 py-2.5 text-sm font-medium text-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:border-white/15 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              View My Work
+            </button>
 
-              <div className="flex gap-4 items-center justify-center text-center">
-                <Link
-                  className="flex items-center gap-1 hover:scale-105 transition-all duration-300"
-                  href="https://www.linkedin.com/in/sharad-ghimire-14a0362ab/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaLinkedin /> LinkedIn
-                </Link>
+            <a
+              href="/Sharad_Ghimire_Resume.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-slate-100/80 px-4 py-2.5 text-sm font-medium text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-200/80 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <FaDownload className="text-xs" />
+              Resume
+            </a>
+          </div>
 
-                <Link
-                  className="flex items-center gap-1 hover:scale-105 transition-all duration-300"
-                  href="https://github.com/Sharad10-10"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaGithub /> GitHub
-                </Link>
-              </div>
-            </div>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <Link
+              className="inline-flex items-center gap-2 rounded-lg border border-black/5 bg-black/5 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:scale-105 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+              href="https://www.linkedin.com/in/sharad-ghimire-14a0362ab/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaLinkedin className="text-[#0A66C2]" />
+              LinkedIn
+            </Link>
 
-            <div className="text-center">
-              <p className="text-[#707786]">
-                I'm Sharad Ghimire, an IT Specialist and Full Stack Developer
-                passionate about building modern, scalable web applications.
-                I work with React, Next.js, Node.js, TypeScript, and PostgreSQL,
-                while bringing hands-on experience in hardware, software,
-                troubleshooting, and technical support. I enjoy writing clean
-                code, solving technical problems, and creating intuitive
-                digital experiences.
-              </p>
-            </div>
-
-            <div className="flex gap-4">
-              <button
-                onClick={() => handleScroll("contactSection")}
-                className="px-4 py-2 text-white bg-[#007BFF] rounded-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                Get in Touch
-              </button>
-
-              <button
-                onClick={() => handleScroll("projectSection")}
-                className="px-4 py-2 bg-[#E9EAED] rounded-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-              >
-                View my work
-              </button>
-            </div>
+            <Link
+              className="inline-flex items-center gap-2 rounded-lg border border-black/5 bg-black/5 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:scale-105 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+              href="https://github.com/Sharad10-10"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub />
+              GitHub
+            </Link>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

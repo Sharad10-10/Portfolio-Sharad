@@ -1,22 +1,23 @@
-import React from 'react'
+import React from "react";
 
-const MenuBar = ({menubarTitle}) => {
+const MenuBar = ({ menubarTitle, rightSlot }) => {
   return (
-    <div className="bg-[#F7FAFE] max-w-100 rounded-xl">
-          <div className="flex items-center p-2 px-6 border-b border-gray-700/10">
-            <div className="flex gap-2">
-              <div className="h-3 w-3 bg-[#F04242] rounded-full hover:scale-110 transition-all"></div>
-              <div className="h-3 w-3 bg-[#FBBD23] rounded-full hover:scale-110 transition-all"></div>
-              <div className="h-3 w-3 bg-[#26D968] rounded-full hover:scale-110 transition-all"></div>
-            </div>
+    <div className="flex w-full items-center justify-between border-b border-black/5 bg-white/50 px-4 py-2.5 backdrop-blur-md dark:border-white/10 dark:bg-slate-800/60">
+      <div className="flex items-center gap-2">
+        <span className="h-3 w-3 rounded-full bg-[#FF5F56] shadow-inner transition-transform hover:scale-110" />
+        <span className="h-3 w-3 rounded-full bg-[#FFBD2E] shadow-inner transition-transform hover:scale-110" />
+        <span className="h-3 w-3 rounded-full bg-[#27C93F] shadow-inner transition-transform hover:scale-110" />
+      </div>
 
-            <div className="text-center text-[#6A7280] flex-1">
-              {menubarTitle}
-            </div>
-          </div>
+      <div className="flex-1 truncate px-3 text-center font-mono text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
+        {menubarTitle}
+      </div>
 
+      <div className="flex min-w-[44px] items-center justify-end">
+        {rightSlot || null}
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default MenuBar
+export default MenuBar;

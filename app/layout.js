@@ -1,9 +1,17 @@
 
 import "./globals.css";
-import { Outfit } from "next/font/google";
+import { Outfit, JetBrains_Mono } from "next/font/google";
 import PersonSchema from "../components/PersonSchema/PersonSchema.js";
 
-const outfit = Outfit({ subsets: ["latin"] });
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
 
 export const metadata = {
   metadataBase: new URL("https://sharad-ghimire.com.np"),
@@ -46,6 +54,14 @@ export const metadata = {
     siteName: "Sharad Ghimire",
     type: "website",
     locale: "en_CA",
+    images: [
+      {
+        url: "/portfolio-image.jpg",
+        width: 800,
+        height: 800,
+        alt: "Sharad Ghimire - IT Specialist & Full Stack Developer",
+      },
+    ],
   },
 
   twitter: {
@@ -53,6 +69,7 @@ export const metadata = {
     title: "Sharad Ghimire | IT Specialist & Full Stack Developer",
     description:
       "Explore my portfolio, technical skills, professional experience, and development projects.",
+    images: ["/portfolio-image.jpg"],
   },
 
   robots: {
@@ -67,9 +84,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={outfit.className}>
-      <PersonSchema />
+    <html
+      lang="en"
+      className={`${outfit.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
+        <PersonSchema />
         {children}
       </body>
     </html>

@@ -1,205 +1,141 @@
-import Image from 'next/image';
-import React from 'react'
+import Image from "next/image";
+import React from "react";
+import MenuBar from "../MenuBar/MenuBar";
+
+const techSkills = [
+  { techName: "React / Next.js", imageUrl: "/react-icon.png" },
+  { techName: "TypeScript / JavaScript", imageUrl: "/ts-js.png" },
+  { techName: "Python", imageUrl: "/python-icon.png" },
+  { techName: "n8n Automation", imageUrl: "/n8n-icon.png" },
+  { techName: "PostgreSQL", imageUrl: "/postgresql-icon.png" },
+  { techName: "MongoDB", imageUrl: "/mongodb-icon.png" },
+  { techName: "Node.js", imageUrl: "/nodejs-icon.jpg" },
+  { techName: "Express.js", imageUrl: "/express-icon.png" },
+  { techName: "Firebase", imageUrl: "/firebase-icon.png" },
+  { techName: "Supabase / Neon", imageUrl: "/cloud-icon.jpg" },
+  { techName: "Gemini AI / OpenAI / Replicate", imageUrl: "/ai-icon.jpg" },
+  { techName: "Tailwind CSS / Styled Components", imageUrl: "/tailwind-icon.png" },
+  { techName: "Git / Docker / AWS", imageUrl: "/git-icon.jpg" },
+  { techName: "System Design", imageUrl: "/system-design.png" },
+];
+
+const familiarWith = [
+  "GraphQL API",
+  "Figma / Wireframing",
+  "ORM (Drizzle / Prisma)",
+  "CI/CD Pipelines",
+  "Postman",
+];
+
+const softSkills = [
+  { icon: "✅", label: "Problem Solving" },
+  { icon: "💬", label: "Communication" },
+  { icon: "🤝", label: "Team Collaboration" },
+  { icon: "💡", label: "Creativity" },
+  { icon: "↪️", label: "Adaptability" },
+  { icon: "⏱️", label: "Time Management" },
+];
 
 const SkillsSection = () => {
-    const techSkills = [
-        {
-            techName: "React/Next js",
-            imageUrl: "/react-icon.png"
-        },
-        {
-             techName: "TypeScript/JavaScript",
-            imageUrl: "/ts-js.png"
-        },
-        {
-            techName: "Python",
-            imageUrl: "/python-icon.png"
-        },
-        {
-            techName: "N8n Automation",
-            imageUrl: "/n8n-icon.png"
-        },
-        {
-             techName: "PostgreSql",
-            imageUrl: "/postgresql-icon.png"
-        },
-        {
-             techName: "MongoDb",
-            imageUrl: "/mongodb-icon.png"
-        },
-        {
-             techName: "Node js",
-            imageUrl: "/nodejs-icon.jpg"
-        },
-        {
-             techName: "Express js",
-            imageUrl: "/express-icon.png"
-        },
-        {
-             techName: "Firebase",
-            imageUrl: "/firebase-icon.png"
-        },
-        {
-             techName: "Supabase/Neon",
-            imageUrl: "/cloud-icon.jpg"
-        },
-        {
-            techName: "Google Gemini AI/Open AI/ Replicate",
-            imageUrl: "/ai-icon.jpg"
-        },
-         {
-            techName: "Tailwind CSS/ Styled Component",
-            imageUrl: "/tailwind-icon.png"
-        },
-         {
-             techName: "GIT/ Docker/ AWS",
-            imageUrl: "/git-icon.jpg"
-        },
-        {
-            techName: "System designing",
-            imageUrl: "/system-design.png"
-        }
-    ]
-
   return (
-    <div id='skillsSection' className='pt-40 px-2'>
-        <div className='text-center flex flex-col gap-2'>
-            <h1 className='text-3xl font-medium'>Skills and Expertise</h1>
-            <h2 className='text-md text-[#707786]'>Things That I Have Learned So Far</h2>
-        </div>
+    <section
+      id="skillsSection"
+      aria-labelledby="skills-heading"
+      className="py-20"
+    >
+      <div className="mb-12 text-center">
+        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          Capabilities
+        </span>
+        <h2
+          id="skills-heading"
+          className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
+        >
+          Skills &amp; Expertise
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+          Technologies, tools, and strengths I bring to every project.
+        </p>
+      </div>
 
-        <div className='flex items-center justify-center gap-8 flex-wrap mt-12'>
-            <div className='max-w-150 w-full'>
-              <div className='bg-[#F7FAFE] rounded-xl overflow-hidden'>
-                    <div className='flex items-center bg-[#F2F7FF] px-4 py-2 border-b border-gray-700/10'>
+      <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
+        {/* Technical Skills Window */}
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-[0_8px_30px_rgba(31,38,135,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+          <MenuBar menubarTitle="technical-skills.json" />
 
-                        <div className="flex gap-2">
-                            <div className="h-3 w-3 bg-[#F04242] rounded-full hover:scale-110 transition-all"></div>
-                            <div className="h-3 w-3 bg-[#FBBD23] rounded-full hover:scale-110 transition-all"></div>
-                            <div className="h-3 w-3 bg-[#26D968] rounded-full hover:scale-110 transition-all"></div>
-                        </div>
-
-                        <div className='text-center text-[#707786] flex-1'>
-                            <h1>technical skills.json</h1>
-                        </div>
-                    </div>
-
-                    <div className='m-4 flex gap-6 flex-wrap justify-center'>
-                       {techSkills.map((techSkill, index)=> {
-                        return (
-
-                             <div key={index} className='flex items-center gap-2 hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                                <p  className='bg-[#EDF1F1] flex items-center gap-3 w-60 rounded-xl px-6 py-2 font-medium'>
-                                    <Image className='h-6 w-6 rounded-full' src={techSkill.imageUrl} height={200} width={200} alt={techSkill.techName}/>
-                                    {techSkill.techName}
-                                    
-                                </p>
-                             </div>
-                        )
-                       })}
-                       
-                    </div>
-
-                    <div className='border border-black/10'/>
-                    <div className='flex gap-3 flex-col px-4 pb-6 flex-wrap'>
-                        <div><p className='text-sm text-[#707786] pt-8 px-4'>//~ also familiar with</p></div>
-                      <div className='flex gap-3 flex-wrap'>
-                            <span className='text-sm bg-[#EDF1F1] hover:scale-105 transition-all duration-500 rounded-xl px-3 py-1'>GraphQL API</span>
-                            <span className='text-sm bg-[#EDF1F1] hover:scale-105 transition-all duration-500 rounded-xl px-3 py-1'>Figma/Wireframing</span>
-                            <span className='text-sm bg-[#EDF1F1] hover:scale-105 transition-all duration-500 rounded-xl px-3 py-1'>ORM</span>
-                            <span className='text-sm bg-[#EDF1F1] hover:scale-105 transition-all duration-500 rounded-xl px-3 py-1'>CI/CD pipeline</span>
-                            <span className='text-sm bg-[#EDF1F1] hover:scale-105 transition-all duration-500 rounded-xl px-3 py-1'>Postman</span>
-                      </div>
-                    </div>
-              </div>
+          <div className="flex flex-1 flex-col p-5 sm:p-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {techSkills.map((techSkill) => (
+                <div
+                  key={techSkill.techName}
+                  className="flex items-center gap-3 rounded-xl border border-black/5 bg-white/80 px-3.5 py-2.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/30 hover:shadow-md dark:border-white/10 dark:bg-slate-800/80"
+                >
+                  <Image
+                    className="h-7 w-7 shrink-0 rounded-lg object-cover"
+                    src={techSkill.imageUrl}
+                    height={56}
+                    width={56}
+                    alt={techSkill.techName}
+                  />
+                  <span className="text-sm font-medium text-slate-800 dark:text-slate-100">
+                    {techSkill.techName}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            <div className='max-w-150 w-full'>
-              <div className='bg-[#F7FAFE] rounded-xl overflow-hidden'>
-                    <div className='flex items-center bg-[#F2F7FF] px-4 py-2 border-b border-gray-700/10'>
-
-                        <div className="flex gap-2">
-                            <div className="h-3 w-3 bg-[#F04242] rounded-full hover:scale-110 transition-all"></div>
-                            <div className="h-3 w-3 bg-[#FBBD23] rounded-full hover:scale-110 transition-all"></div>
-                            <div className="h-3 w-3 bg-[#26D968] rounded-full hover:scale-110 transition-all"></div>
-                        </div>
-
-                        <div className='text-center text-[#707786] flex-1'>
-                            <h1>soft skills.md</h1>
-                        </div>
-                    </div>
-
-                    <div className='m-4 flex gap-6 flex-wrap justify-center font-medium'>
-                      
-
-                             <div  className='bg-[#EDF1F1] p-[23px] flex flex-col justify-center gap-2 rounded-xl w-60 hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                                 <p className = 'text-2xl'>✅</p> 
-                                <p className=''>
-                                   Problem Solving
-                                </p>
-                            </div>
-
-                            <div  className='bg-[#EDF1F1] p-[23px] flex flex-col justify-center gap-2 w-60 rounded-xl hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                                   <p className = 'text-2xl'>💬</p> 
-                                <p className=' '>
-                                    Communication
-                                </p>
-                            </div>
-                                
-                            <div  className='bg-[#EDF1F1] p-[23px] flex flex-col justify-center gap-2 w-60 rounded-xl hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                               <p className = 'text-2xl'>🍻</p> 
-                                <p className=''>
-                                    Team Player/Involvement
-                                </p>
-                            </div>
-                               
-                            <div  className='bg-[#EDF1F1] p-[23px] flex flex-col justify-center gap-2 w-60 rounded-xl hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                                      <p className = 'text-2xl'>💡</p> 
-                                <p className=''>
-                                    Creativity
-                                </p>
-                            </div>
-
-                            <div  className='bg-[#EDF1F1] p-[23px] flex flex-col justify-center gap-2 w-60 rounded-xl hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                                   <p className = 'text-2xl'>↪️</p> 
-                                <p className=''>
-                                    Adaptability
-                                </p>
-                            </div>
-                                <div  className='bg-[#EDF1F1] p-[23px] flex flex-col justify-center gap-2 w-60 rounded-xl hover:scale-105 transition-all duration-500 hover:shadow-lg'>
-                                 <p className = 'text-2xl'>⏱️</p> 
-                                <p className=''>
-                                    Time Management
-                                </p>
-                            </div>
-                            
-                     
-                       
-                    </div>
-
-                    <div className='border border-black/10'/>
-                    <div className='flex gap-3 flex-col px-4 pb-6 flex-wrap text-[#707786]'>
-                        <div><p className='text-sm pt-8 px-4'>//~ Fun facts ✨</p></div>
-                      <div className='flex flex-col gap-3 flex-wrap '>
-                            <p>☕ Powered by 3+ cups of Nepalese Tea daily</p>
-                            <p>🎧 Codes best in peace and music</p>
-                            <p>🌱 Always learning something new</p>
-                           
-                      </div>
-                    </div>
+            <div className="mt-6 border-t border-black/5 pt-5 dark:border-white/10">
+              <p className="mb-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+                {"//~ also familiar with"}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {familiarWith.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-lg border border-black/5 bg-slate-100/90 px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-indigo-500/10 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-indigo-300"
+                  >
+                    {item}
+                  </span>
+                ))}
               </div>
-                
-
-
             </div>
-
+          </div>
         </div>
 
+        {/* Soft Skills Window */}
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-[0_8px_30px_rgba(31,38,135,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+          <MenuBar menubarTitle="soft-skills.md" />
 
+          <div className="flex flex-1 flex-col p-5 sm:p-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {softSkills.map((skill) => (
+                <div
+                  key={skill.label}
+                  className="flex flex-col justify-center gap-2 rounded-xl border border-black/5 bg-white/80 p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/30 hover:shadow-md dark:border-white/10 dark:bg-slate-800/80"
+                >
+                  <span className="text-2xl">{skill.icon}</span>
+                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    {skill.label}
+                  </span>
+                </div>
+              ))}
+            </div>
 
+            <div className="mt-auto border-t border-black/5 pt-5 dark:border-white/10">
+              <p className="mb-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+                {"//~ fun facts ✨"}
+              </p>
+              <div className="flex flex-col gap-2 text-sm text-slate-600 dark:text-slate-300">
+                <p>☕ Powered by 3+ cups of Nepalese Tea daily</p>
+                <p>🎧 Codes best in peace and music</p>
+                <p>🌱 Always learning something new</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
-    </div>
-  )
-}
-
-export default SkillsSection
+export default SkillsSection;
