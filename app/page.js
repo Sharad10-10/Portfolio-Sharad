@@ -1,3 +1,4 @@
+import AIAssistant from "@/components/AIAssistant/AIAssistant";
 import ContactMe from "@/components/ContactMe/ContactMe";
 import Dock from "@/components/Dock/Dock";
 import ExperienceSection from "@/components/ExperienceSection/ExperienceSection";
@@ -30,6 +31,7 @@ const Home = () => {
         <ContactMe />
       </main>
       <Dock />
+      <AIAssistant />
     </div>
   );
 };

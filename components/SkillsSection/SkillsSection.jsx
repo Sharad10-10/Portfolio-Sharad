@@ -1,40 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import MenuBar from "../MenuBar/MenuBar";
-
-const techSkills = [
-  { techName: "React / Next.js", imageUrl: "/react-icon.png" },
-  { techName: "TypeScript / JavaScript", imageUrl: "/ts-js.png" },
-  { techName: "Python", imageUrl: "/python-icon.png" },
-  { techName: "n8n Automation", imageUrl: "/n8n-icon.png" },
-  { techName: "PostgreSQL", imageUrl: "/postgresql-icon.png" },
-  { techName: "MongoDB", imageUrl: "/mongodb-icon.png" },
-  { techName: "Node.js", imageUrl: "/nodejs-icon.jpg" },
-  { techName: "Express.js", imageUrl: "/express-icon.png" },
-  { techName: "Firebase", imageUrl: "/firebase-icon.png" },
-  { techName: "Supabase / Neon", imageUrl: "/cloud-icon.jpg" },
-  { techName: "Gemini AI / OpenAI / Replicate", imageUrl: "/ai-icon.jpg" },
-  { techName: "Tailwind CSS / Styled Components", imageUrl: "/tailwind-icon.png" },
-  { techName: "Git / Docker / AWS", imageUrl: "/git-icon.jpg" },
-  { techName: "System Design", imageUrl: "/system-design.png" },
-];
-
-const familiarWith = [
-  "GraphQL API",
-  "Figma / Wireframing",
-  "ORM (Drizzle / Prisma)",
-  "CI/CD Pipelines",
-  "Postman",
-];
-
-const softSkills = [
-  { icon: "✅", label: "Problem Solving" },
-  { icon: "💬", label: "Communication" },
-  { icon: "🤝", label: "Team Collaboration" },
-  { icon: "💡", label: "Creativity" },
-  { icon: "↪️", label: "Adaptability" },
-  { icon: "⏱️", label: "Time Management" },
-];
+import { techSkills, familiarWith, softSkills } from "@/lib/portfolioData";
 
 const SkillsSection = () => {
   return (

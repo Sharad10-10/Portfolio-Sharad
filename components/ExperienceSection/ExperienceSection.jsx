@@ -2,37 +2,7 @@
 import React from "react";
 import { FaDownload } from "react-icons/fa";
 import MenuBar from "../MenuBar/MenuBar";
-
-const experiences = [
-  {
-    role: "Technical Support Customer Expert I",
-    company: "Teleperformance Canada, Calgary, Alberta",
-    period: "March 2026 – November 2026",
-    description:
-      "Provided first-level technical support for Apple, Windows, and Android devices. Diagnosed hardware and software issues, troubleshot connectivity and device configuration problems, and assisted with account recovery using the company's internal support tools and Active Directory. Documented resolutions and escalated complex technical cases when necessary.",
-  },
-  {
-    role: "Full Stack Developer Intern",
-    company: "Edureka, USA (Remote)",
-    period: "September 2024 – February 2025",
-    description:
-      "Worked on full-stack web development projects using React and Node.js, gaining practical experience in API development, database integration, application development, and version control.",
-  },
-  {
-    role: "Full Stack Developer",
-    company: "Freelance",
-    period: "2022 – Present",
-    description:
-      "Developed websites and web applications for different clients. Translated client requirements into functional web solutions while independently managing development, testing, and deployment.",
-  },
-  {
-    role: "Website Support / IT Support",
-    company: "Jyoti Punj Secondary School, Nepal",
-    period: "2020 – 2022",
-    description:
-      "Supported website and IT operations while contributing to the development and maintenance of a Learning Management System serving more than 2,000 users. Implemented CI/CD pipelines and improved system performance.",
-  },
-];
+import { experiences } from "@/lib/portfolioData";
 
 const ExperienceSection = () => {
   return (
