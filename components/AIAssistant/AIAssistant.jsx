@@ -135,7 +135,7 @@ const AIAssistant = () => {
         ) : (
           <>
             <HiSparkles className="text-base" />
-            <span>Ask AI</span>
+            <span>Ask Sharad's AI</span>
             <kbd className="hidden rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] sm:inline-block">
               ⌘K
             </kbd>
